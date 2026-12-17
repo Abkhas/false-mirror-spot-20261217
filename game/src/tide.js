@@ -17,7 +17,8 @@ export const honest = {
   shadow:  t => (t-0.5)*26,                       // shadows swing with it
   flagWave:t => Math.sin(t*14)*3,
 };
-// A frozen lie evaluates the same functions at FORGED_AT forever.
+// A frozen lie evaluates the same functions at FORGED_AT forever,
+// so the wider the player scrubs from ebb, the louder it stands out.
 export const frozen = Object.fromEntries(
   Object.entries(honest).map(([k,f])=>[k,(...a)=>f(FORGED_AT,...a.slice(1))]));
 export const motion = (isLie)=> isLie ? frozen : honest;
